@@ -30,6 +30,7 @@ import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 import { PreciosTable } from '../precios-table';
 import { PreciosResumen } from '../precios-resumen';
 import { PreciosFiltros } from '../precios-filtros';
+import { PreciosSitemapsTable } from '../precios-sitemaps-table';
 import { PreciosDetailsDialog } from '../precios-details-dialog';
 import { PreciosExcluidosTable } from '../precios-excluidos-table';
 import { PreciosCompetidoresTable } from '../precios-competidores-table';
@@ -262,6 +263,12 @@ export function PreciosListView() {
               icon={<Iconify icon="solar:link-circle-bold-duotone" width={22} />}
               iconPosition="start"
             />
+            <Tab
+              value="sitemaps"
+              label="Sitemaps de Competencia"
+              icon={<Iconify icon="solar:globus-bold-duotone" width={22} />}
+              iconPosition="start"
+            />
           </Tabs>
         </Card>
 
@@ -318,6 +325,9 @@ export function PreciosListView() {
             />
           </>
         )}
+
+        {/* Pestaña 3: Administrar Sitemaps de Competencia */}
+        {currentTab === 'sitemaps' && <PreciosSitemapsTable />}
       </DashboardContent>
     </>
   );
