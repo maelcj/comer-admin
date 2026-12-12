@@ -21,6 +21,7 @@ import { Iconify } from 'src/components/iconify';
 import { CustomBreadcrumbs } from 'src/components/custom-breadcrumbs';
 
 import ProductosCarga from '../productos-carga';
+import ProductosTipos from '../productos-tipos';
 import QuickDialog from '../producto-quick-dialog';
 import { ProductosTable } from '../productos-table';
 import ProductosOfertas from '../productos-ofertas';
@@ -169,6 +170,9 @@ export function ProductosListView() {
               <ProductosOfertas />
               <ProductosCarga />
             </Stack>
+          </Grid>
+          <Grid xs={12}>
+            <ProductosTipos />
           </Grid>
         </Grid>
       </DashboardContent>

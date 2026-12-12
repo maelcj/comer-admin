@@ -126,6 +126,11 @@ export const endpoints = {
     agregarCategoriaProducto: '/api/admin/productos/agregarCategoriaProducto',
     eliminarCategoriaProducto: '/api/admin/productos/eliminarCategoriaProducto',
     getCategoriasProducto: '/api/admin/productos/getCategoriasProducto',
+    getTablaTiposProductos: '/api/admin/productos/getTablaTiposProductos',
+    crearTipoProducto: '/api/admin/productos/crearTipoProducto',
+    actualizarTipoProducto: '/api/admin/productos/actualizarTipoProducto',
+    eliminarTipoProducto: '/api/admin/productos/eliminarTipoProducto',
+    procesarTiposProductos: '/api/admin/productos/procesarTiposProductos',
   },
   precios: {
     getTablaPrecios: '/api/admin/precios/getTablaPrecios',

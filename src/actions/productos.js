@@ -1169,3 +1169,96 @@ export async function eliminarCategoriaProducto(id_producto, id_categoria) {
       return message;
     });
 }
+
+export async function getTablaTiposProductos(paginationModel, filterModel, soloSinPlural = false) {
+  const url = endpoints.productos.getTablaTiposProductos;
+
+  return axiosServer()
+    .get(url, {
+      params: {
+        paginationModel,
+        filterModel,
+        soloSinPlural,
+      },
+    })
+    .then((res) => res.data)
+    .catch(() => ({
+      rows: [],
+      totalRows: 0,
+      pageCount: 0,
+      totalGeneral: 0,
+      sinPluralCount: 0,
+    }));
+}
+
+export async function crearTipoProducto(nombre, plural) {
+  const url = endpoints.productos.crearTipoProducto;
+
+  return axiosServer()
+    .post(url, {
+      nombre,
+      plural,
+    })
+    .then((res) => ({
+      type: 'success',
+      message: res.data?.message || 'Tipo de producto registrado',
+      tipo: res.data?.tipo,
+    }))
+    .catch((error) => ({
+      type: 'error',
+      message: error?.message || (typeof error === 'string' ? error : 'Algo salió mal!'),
+    }));
+}
+
+export async function actualizarTipoProducto(id, nombre, plural) {
+  const url = endpoints.productos.actualizarTipoProducto;
+
+  return axiosServer()
+    .post(url, {
+      id,
+      nombre,
+      plural,
+    })
+    .then((res) => ({
+      type: 'success',
+      message: res.data?.message || 'Tipo de producto actualizado',
+      tipo: res.data?.tipo,
+    }))
+    .catch((error) => ({
+      type: 'error',
+      message: error?.message || (typeof error === 'string' ? error : 'Algo salió mal!'),
+    }));
+}
+
+export async function eliminarTipoProducto(id) {
+  const url = endpoints.productos.eliminarTipoProducto;
+
+  return axiosServer()
+    .post(url, {
+      id,
+    })
+    .then((res) => ({
+      type: 'success',
+      message: res.data?.message || 'Tipo de producto eliminado',
+    }))
+    .catch((error) => ({
+      type: 'error',
+      message: error?.message || (typeof error === 'string' ? error : 'Algo salió mal!'),
+    }));
+}
+
+export async function procesarTiposProductos() {
+  const url = endpoints.productos.procesarTiposProductos;
+
+  return axiosServer()
+    .post(url)
+    .then((res) => ({
+      type: 'success',
+      message: res.data?.message || 'Tipos de productos procesados',
+      data: res.data,
+    }))
+    .catch((error) => ({
+      type: 'error',
+      message: error?.message || (typeof error === 'string' ? error : 'Algo salió mal!'),
+    }));
+}
