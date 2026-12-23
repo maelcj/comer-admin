@@ -9,7 +9,12 @@ import Stack from '@mui/material/Stack';
 import Tooltip from '@mui/material/Tooltip';
 import { esES } from '@mui/x-data-grid/locales';
 import IconButton from '@mui/material/IconButton';
-import { DataGrid, gridClasses, GridToolbarContainer } from '@mui/x-data-grid';
+import {
+  DataGrid,
+  gridClasses,
+  GridToolbarContainer,
+  GridToolbarQuickFilter,
+} from '@mui/x-data-grid';
 
 import { getCarritos } from 'src/actions/carritos';
 
@@ -168,12 +173,18 @@ export function CarritosTable({ handleViewCarrito }) {
     fetchTableData();
   }, [fetchTableData, paginationModel, debounceFilterModel]);
 
+  const handleFilterModelChange = (newFilterModel) => {
+    setFilterModel(newFilterModel);
+    setPaginationModel((prev) => ({ ...prev, page: 0 }));
+  };
+
   return (
     <Card>
       <DataGrid
         rows={rows}
         columns={columns}
         pagination
+        paginationModel={paginationModel}
         slots={{
           toolbar: CustomToolbar,
           noRowsOverlay: () => <EmptyContent />,
@@ -184,7 +195,7 @@ export function CarritosTable({ handleViewCarrito }) {
         filterMode="server"
         paginationMode="server"
         onPaginationModelChange={setPaginationModel}
-        onFilterModelChange={setFilterModel}
+        onFilterModelChange={handleFilterModelChange}
         initialState={{
           pagination: { paginationModel },
           density: 'compact',
@@ -203,5 +214,13 @@ export function CarritosTable({ handleViewCarrito }) {
 }
 
 function CustomToolbar() {
-  return <GridToolbarContainer sx={{ '.MuiInputBase-input': { py: '0.5rem !important' } }} />;
+  return (
+    <GridToolbarContainer sx={{ p: 1.5, '.MuiInputBase-input': { py: '0.5rem !important' } }}>
+      <GridToolbarQuickFilter
+        placeholder="Buscar por ID..."
+        quickFilterParser={(searchInput) => searchInput.split(',').map((value) => value.trim())}
+        quickFilterFormatter={(quickFilterValues) => quickFilterValues.join(', ')}
+      />
+    </GridToolbarContainer>
+  );
 }
